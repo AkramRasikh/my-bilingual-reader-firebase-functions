@@ -70,9 +70,16 @@ export async function analyseTranscriptBatch(req: Request, res: Response) {
     res.sendStatus(403);
     return;
   }
-  const body = req.body;
+  if (req.method !== 'POST') {
+    res.sendStatus(405);
+    return;
+  }
+  const result = await analyseBatch(req.body);
+  res.status(result.status).json(result.data);
+}
+
+export async function analyseBatch(body: any) {
   if (
-    req.method !== 'POST' ||
     body?.language !== 'chinese' ||
     !Array.isArray(body.cues) ||
     !body.cues.length ||
@@ -85,22 +92,19 @@ export async function analyseTranscriptBatch(req: Request, res: Response) {
         c.start < 0,
     )
   ) {
-    res.status(400).json({ error: 'Invalid Chinese batch' });
-    return;
+    return { status: 400, data: { error: 'Invalid Chinese batch' } };
   }
   const offset = body.cues[0].start;
   let position = offset;
   for (const cue of body.cues) {
     if (cue.start !== position) {
-      res.status(400).json({ error: 'Non-consecutive cues' });
-      return;
+      return { status: 400, data: { error: 'Non-consecutive cues' } };
     }
     position += Array.from(cue.text).length;
   }
   const text = body.cues.map((c: any) => c.text).join('');
   if (position - offset > 600) {
-    res.sendStatus(413);
-    return;
+    return { status: 413, data: { error: 'Batch too large' } };
   }
   let content: string;
   try {
@@ -117,14 +121,17 @@ ${vocabPromptLine('chinese')} Use contiguous natural learning chunks covering ev
       ],
     });
   } catch {
-    res.status(502).json({ error: 'Model unavailable. Retry later.' });
-    return;
+    return { status: 502, data: { error: 'Model unavailable. Retry later.' } };
   }
   try {
-    res.json({ utterances: validate(text, JSON.parse(content), offset) });
+    return {
+      status: 200,
+      data: { utterances: validate(text, JSON.parse(content), offset) },
+    };
   } catch {
-    res
-      .status(422)
-      .json({ error: 'Analysis failed or incomplete. Retry this batch.' });
+    return {
+      status: 422,
+      data: { error: 'Analysis failed or incomplete. Retry this batch.' },
+    };
   }
 }
