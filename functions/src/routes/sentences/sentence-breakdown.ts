@@ -6,6 +6,7 @@ import { deepSeekChatAPI } from '../../ai-utils';
 import {
   normalizeBreakdownVocab,
   vocabPromptLine,
+  chineseSentenceStructure,
 } from './sentence-breakdown-vocab';
 import { resolveRuleKeys } from '../../rules';
 import {
@@ -17,8 +18,6 @@ import {
 
 const japaneseSentenceStructure =
   '"すでに長刀(薙刀)の稽古に励んでいます": "すでに (already) + 長刀(薙刀)の稽古 (naginata practice) + に励んでいます (is diligently practicing)"';
-const chineseSentenceStructure =
-  '"我已经开始学习中文了": "我 (I) + 已经 (already) + 开始 (begin) + 学习 (study) + 中文 (Chinese) + 了 (completed action particle)"';
 const arabicSentenceStructure =
   '"ذهبت إلى المكتبة لكن لم أدرس": "ذهبت (I went) + إلى (to) + المكتبة (the library) + لكن (but) + لم (negation for past) + أدرس (I study)"';
 const frenchSentenceStructure =
@@ -108,13 +107,13 @@ export const breakdownSentenceRoute = async (req: Request, res: Response) => {
             ),
           }
         : rest;
-      await updateSentenceInContent({
+      const saved = await updateSentenceInContent({
         id,
         language,
         indexKey,
         fieldToUpdate,
       });
-      res.status(200).json(fieldToUpdate);
+      res.status(200).json(saved ?? fieldToUpdate);
     } else {
       res.status(400).json({ error: 'No breakdown?' });
     }

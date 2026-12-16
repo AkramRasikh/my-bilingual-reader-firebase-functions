@@ -71,3 +71,7 @@ exports.getRuleCatalog = functions.https.onRequest(getRuleCatalogRoute);
 exports.updateBreakdownRules = functions.https.onRequest(
   updateBreakdownRulesRoute,
 );
+
+import { analyseTranscriptBatch } from './routes/transcripts/analyse';
+import { onRequest as transcriptRequest } from 'firebase-functions/v2/https';
+exports.analyseTranscriptBatch = transcriptRequest({ timeoutSeconds: 300 }, analyseTranscriptBatch);

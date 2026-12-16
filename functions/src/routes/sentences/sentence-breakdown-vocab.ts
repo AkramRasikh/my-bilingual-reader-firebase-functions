@@ -67,3 +67,6 @@ export const normalizeBreakdownVocab = (
     return [normalized];
   });
 };
+
+export const chineseSentenceStructure =
+  '"我已经开始学习中文了": "我 (I) + 已经 (already) + 开始 (begin) + 学习 (study) + 中文 (Chinese) + 了 (completed action particle)"';
