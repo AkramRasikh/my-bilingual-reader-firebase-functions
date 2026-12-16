@@ -1,3 +1,4 @@
+import { preserveTiming } from '../transcripts/preserve';
 import { Request, Response } from 'express';
 import { db } from '../../db';
 // import { getContentIndexViaTitle } from '../../firebase-utils/get-content-index-via-title';
@@ -54,8 +55,15 @@ export const updateSentenceInContent = async ({
 
     if (isFinite(sentenceIndex) && sentenceIndex !== -1) {
       const refObj = db.ref(thisContentPath).child(sentenceIndex);
-      await refObj.update(updatedFieldProperties);
-      return updatedFieldProperties;
+      const fields =
+        language === 'chinese'
+          ? preserveTiming(
+              sentencesArrInContentSnapshot[sentenceIndex],
+              updatedFieldProperties,
+            )
+          : updatedFieldProperties;
+      await refObj.update(fields);
+      return fields;
     } else {
       throw new Error('Error cannot find sentence index');
     }
