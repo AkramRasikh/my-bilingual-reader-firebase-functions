@@ -70,3 +70,6 @@ export const normalizeBreakdownVocab = (
 
 export const chineseSentenceStructure =
   '"我已经开始学习中文了": "我 (I) + 已经 (already) + 开始 (begin) + 学习 (study) + 中文 (Chinese) + 了 (completed action particle)"';
+
+export const frenchSentenceStructure =
+  '"Je vais apprendre le francais demain": "Je (I) + vais (am going) + apprendre (to learn) + le (the) + francais (French) + demain (tomorrow)"';
