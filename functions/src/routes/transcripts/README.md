@@ -1,4 +1,4 @@
-# Chinese preview analysis
+# Precise transcript analysis (Chinese, French)
 
 Exported HTTP function analyseTranscriptBatch uses the existing model credentials.
 Configure TRANSCRIPT_BATCH_KEY privately in the Functions environment and use the

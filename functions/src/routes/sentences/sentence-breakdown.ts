@@ -7,6 +7,7 @@ import {
   normalizeBreakdownVocab,
   vocabPromptLine,
   chineseSentenceStructure,
+  frenchSentenceStructure,
 } from './sentence-breakdown-vocab';
 import { resolveRuleKeys } from '../../rules';
 import {
@@ -20,8 +21,6 @@ const japaneseSentenceStructure =
   '"すでに長刀(薙刀)の稽古に励んでいます": "すでに (already) + 長刀(薙刀)の稽古 (naginata practice) + に励んでいます (is diligently practicing)"';
 const arabicSentenceStructure =
   '"ذهبت إلى المكتبة لكن لم أدرس": "ذهبت (I went) + إلى (to) + المكتبة (the library) + لكن (but) + لم (negation for past) + أدرس (I study)"';
-const frenchSentenceStructure =
-  '"Je vais apprendre le francais demain": "Je (I) + vais (am going) + apprendre (to learn) + le (the) + francais (French) + demain (tomorrow)"';
 
 const sentenceStructureObj = {
   [japanese]: japaneseSentenceStructure,
